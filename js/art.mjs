@@ -1,19 +1,23 @@
 const PI2 = 2 * Math.PI;
 const palette = {
-  navy: "#253f68",
-  blue: "#255eeb",
-  cyan: "#0d99b9",
-  orange: "#ce7130",
-  violet: "#8056d0",
-  slate: "#7388a4",
+  blue: "#8aa8ff",
+  cyan: "#55d1db",
+  orange: "#f8aa78",
+  violet: "#c4a1ff",
+  slate: "#a4b4ca",
+  axis: "#aabbd1",
+  label: "#d5e1f2",
+  grid: "#2a3950",
+  sample: "#ecf3ff",
 };
+export const TARGET_COLOR = "#73e6c0";
 export const SERIES = {
   crystal: ["PRIME", palette.blue],
   dense: ["Dense MLP", palette.violet],
   ridge: ["Ridge", palette.cyan],
   local: ["Local MLP", palette.orange],
   initial: ["Before fit", palette.slate],
-  mean: ["Training mean", "#8a683e"],
+  mean: ["Training mean", "#efd28a"],
 };
 export const METRICS = {
   normalized_rmse: "Normalized RMSE",
@@ -87,12 +91,12 @@ export function hero(canvas) {
   let rx = 0.37,
     ry = -0.43;
   const plot = fit(canvas, (ctx, w, h) => {
-    const radius = Math.min(w * 0.255, h * 0.49);
+    const radius = Math.min(w * 0.255, h * 0.465);
     const cx = w < 530 ? w * 0.825 : w * 0.747,
       cy = h * 0.505;
     const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius * 1.22);
-    glow.addColorStop(0, "#276cce35");
-    glow.addColorStop(1, "#10458200");
+    glow.addColorStop(0, "#6b80ff46");
+    glow.addColorStop(1, "#375ac900");
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, w, h);
     const project = ([x, y, z]) => {
@@ -111,7 +115,7 @@ export function hero(canvas) {
         if (orbit === 2) [point[0], point[2]] = [point[2], point[0]];
         return project(point);
       });
-      stroke(ctx, path, "#74b7ff47", 0.7);
+      stroke(ctx, path, "#8cafff5d", 0.7);
     }
     const screen = stars.map(project);
     for (const [i, j] of graph) {
@@ -119,7 +123,7 @@ export function hero(canvas) {
       stroke(
         ctx,
         [screen[i], screen[j]],
-        `rgba(105,171,255,${0.14 + (z + 1) * 0.17})`,
+        `rgba(136,174,255,${0.15 + (z + 1) * 0.19})`,
         z > 0.35 ? 0.98 : 0.62,
       );
     }
@@ -133,8 +137,8 @@ export function hero(canvas) {
           x,
           y,
           4.3 + front * 4,
-          `rgba(68,152,255,${0.04 + front * 0.13})`,
-          `rgba(106,184,255,${0.12 + front * 0.28})`,
+          `rgba(111,154,255,${0.05 + front * 0.15})`,
+          `rgba(150,187,255,${0.12 + front * 0.28})`,
           0.7,
         );
       circle(
@@ -142,7 +146,7 @@ export function hero(canvas) {
         x,
         y,
         1.15 + front * 2.2,
-        `rgba(${i % 6 === 0 ? "159,226,255" : "123,191,255"},${0.35 + front * 0.65})`,
+        `rgba(${i % 6 === 0 ? "150,241,239" : "153,184,255"},${0.35 + front * 0.65})`,
       );
       if (i % 6 === 0 && front > 0.47) {
         ctx.font = "8px monospace";
@@ -252,7 +256,7 @@ export function network(canvas, read) {
         b = positions[j];
       if (!a || !b) continue;
       const focus = i === selected || j === selected;
-      const c = focus ? "#255eecae" : "#668fda79";
+      const c = focus ? "#a3baffd9" : "#7c9ee5a3";
       if (i === j) {
         circle(
           ctx,
@@ -302,12 +306,15 @@ export function network(canvas, read) {
     for (const [i, [x, y]] of positions.entries()) {
       const value = state[i],
         strong = i === selected;
-      const base = Number.isFinite(value)
-        ? value < 0
-          ? "#7958c9"
-          : "#2762ef"
-        : "#2864f2";
-      circle(ctx, x, y, radius + 3, strong ? "#cadcff" : "#e1eaff");
+      const base =
+        Number.isFinite(value) && value < 0 ? palette.violet : palette.blue;
+      circle(
+        ctx,
+        x,
+        y,
+        radius + (strong ? 5 : 3),
+        strong ? "#86a6ff56" : "#82a0fa32",
+      );
       circle(
         ctx,
         x,
@@ -315,15 +322,15 @@ export function network(canvas, read) {
         radius,
         strong
           ? base
-          : base + (state.length && Math.abs(value) < 0.22 ? "bc" : "ff"),
-        "#ffffff",
+          : base + (state.length && Math.abs(value) < 0.22 ? "dc" : "ff"),
+        strong ? "#eff6ff" : "#aabfff",
         1.5,
       );
       if (!compact && n <= 15) {
         ctx.font = "600 9px Inter, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillStyle = "white";
+        ctx.fillStyle = "#0b1530";
         const label = nodes[i].id.includes("__")
           ? nodes[i].id.split("__")[1]
           : nodes[i].id;
@@ -332,7 +339,7 @@ export function network(canvas, read) {
       if (strong && !compact) {
         ctx.font = "600 10px monospace";
         ctx.textAlign = "center";
-        ctx.fillStyle = "#243a65";
+        ctx.fillStyle = palette.label;
         ctx.fillText(nodes[i].id, x, y + radius + 13);
       }
     }
@@ -391,7 +398,7 @@ export function benchmarkChart(canvas, tip, read) {
     ctx.font = "10px Inter,sans-serif";
     ctx.textBaseline = "middle";
     ctx.textAlign = "right";
-    ctx.fillStyle = "#536780";
+    ctx.fillStyle = palette.axis;
     for (let v = 0; v < max + tick * 0.12; v += tick) {
       const by = y(v);
       stroke(
@@ -400,7 +407,7 @@ export function benchmarkChart(canvas, tip, read) {
           [left, by],
           [w - right, by],
         ],
-        "#e5edf7",
+        palette.grid,
       );
       ctx.fillText(number(v), left - 7, by);
     }
@@ -412,7 +419,7 @@ export function benchmarkChart(canvas, tip, read) {
           [left, y(target)],
           [w - right, y(target)],
         ],
-        "#4d8f7c",
+        TARGET_COLOR,
         1,
       );
       ctx.setLineDash([]);
@@ -420,7 +427,7 @@ export function benchmarkChart(canvas, tip, read) {
     const barWidth = Math.max(2, Math.min(15, step / (methods.length * 2 + 1)));
     for (const [gi, label] of labels.entries()) {
       const rows = groups.get(label);
-      ctx.fillStyle = "#3b526f";
+      ctx.fillStyle = palette.label;
       ctx.textAlign = "center";
       ctx.font = "600 10px Inter,sans-serif";
       const short = names(label);
@@ -431,7 +438,7 @@ export function benchmarkChart(canvas, tip, read) {
         step - 4,
       );
       if (w >= 410) {
-        ctx.fillStyle = "#64768e";
+        ctx.fillStyle = palette.axis;
         ctx.font = "9px Inter,sans-serif";
         ctx.fillText(`${rows[0].data_nodes} nodes`, x(gi), bottom + 27);
       }
@@ -455,7 +462,8 @@ export function benchmarkChart(canvas, tip, read) {
         );
         ctx.fill();
         if (used.length > 1)
-          for (const v of used) circle(ctx, xx, y(v), 2.1, "white", color, 1.1);
+          for (const v of used)
+            circle(ctx, xx, y(v), 2.1, palette.sample, color, 1.1);
         points.push({
           x: xx,
           y: yy,
@@ -503,7 +511,7 @@ export function trend(canvas, read, color = palette.blue) {
       high = Math.max(...values.map(abs)) + 0.2;
     const x = (i) => 43 + ((w - 53) * i) / Math.max(1, values.length - 1),
       y = (v) => 9 + ((h - 29) * (high - abs(v))) / (high - low);
-    ctx.fillStyle = "#526780";
+    ctx.fillStyle = palette.axis;
     ctx.font = "9px monospace";
     ctx.textAlign = "right";
     for (const value of [high - 0.2, (high + low) / 2, low + 0.2]) {
@@ -514,7 +522,7 @@ export function trend(canvas, read, color = palette.blue) {
           [43, line],
           [w - 8, line],
         ],
-        "#e6edf7",
+        palette.grid,
       );
       ctx.fillText((10 ** value).toExponential(0), 39, line + 3);
     }

@@ -1,6 +1,6 @@
 # Creation Cycle PRIME Research Explorer
 
-A static GitHub Pages site for Creation Artificial Intelligence. It presents the finite equilibrium research in [Creation-CCycleI-2-PRIME](https://github.com/Ali-Al-Habsyi/Creation-CCycleI-2-PRIME) using an interactive topology lab, a benchmark dashboard, detailed study panels, and a searchable document library.
+A dark-themed static GitHub Pages site for Creation Artificial Intelligence. It presents the finite equilibrium research in [Creation-CCycleI-2-PRIME](https://github.com/Ali-Al-Habsyi/Creation-CCycleI-2-PRIME) using an interactive topology lab, a benchmark dashboard, detailed study panels, and a searchable document library.
 
 **Live site** [ali-al-habsyi.github.io](https://ali-al-habsyi.github.io/)
 

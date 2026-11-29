@@ -10,7 +10,13 @@ import {
   select,
   table,
 } from "./ui.mjs";
-import { benchmarkChart, METRICS, SERIES, trend } from "./art.mjs";
+import {
+  benchmarkChart,
+  METRICS,
+  SERIES,
+  TARGET_COLOR,
+  trend,
+} from "./art.mjs";
 import { groupBy } from "./solver.mjs";
 
 export const names = {
@@ -23,7 +29,7 @@ export const names = {
 };
 export const benchmarkKey = (key, target = false) =>
   target
-    ? '<span class="key"><i class="key-line" style="--key:#4d8f7c"></i>Target 0.15</span>'
+    ? `<span class="key"><i class="key-line" style="--key:${TARGET_COLOR}"></i>Target 0.15</span>`
     : `<span class="key"><i class="key-dot" style="--key:${SERIES[key][1]}"></i>${SERIES[key][0]}</span>`;
 export const keyField = (items, id, caption = "") =>
   `<select id="${id}" class="select${caption ? "" : " compact"}" aria-label="${caption || "Seed filter"}">${items}</select>`;
