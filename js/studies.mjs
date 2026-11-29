@@ -1,4 +1,4 @@
-import { format, label } from "./ui.mjs";
+import { format, label } from "./ui.mjs?v=2";
 
 export const figure = {
   topology: "01-topologies.png",

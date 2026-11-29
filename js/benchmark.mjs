@@ -9,14 +9,14 @@ import {
   metrics,
   select,
   table,
-} from "./ui.mjs";
+} from "./ui.mjs?v=2";
 import {
   benchmarkChart,
   METRICS,
   SERIES,
   TARGET_COLOR,
   trend,
-} from "./art.mjs";
+} from "./art.mjs?v=2";
 import { groupBy } from "./solver.mjs";
 
 export const names = {

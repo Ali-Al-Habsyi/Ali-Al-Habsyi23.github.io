@@ -9,18 +9,18 @@ import {
   link,
   select,
   table,
-} from "./ui.mjs";
-import { benchmarkChart, hero, network } from "./art.mjs";
+} from "./ui.mjs?v=2";
+import { benchmarkChart, hero, network } from "./art.mjs?v=2";
 import { groupBy } from "./solver.mjs";
-import { showLab } from "./lab.mjs";
+import { showLab } from "./lab.mjs?v=2";
 import {
   benchmarkKey,
   chartFrame,
   keyField,
   names,
   showBenchmark,
-} from "./benchmark.mjs";
-import { figure, proposals, studyCards } from "./studies.mjs";
+} from "./benchmark.mjs?v=2";
+import { figure, proposals, studyCards } from "./studies.mjs?v=2";
 
 const routeNames = {
   overview: "Overview",
